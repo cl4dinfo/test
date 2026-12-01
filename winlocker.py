@@ -158,19 +158,19 @@ def create_locker_interface(root):
     
     # Таймер обратного отсчета (для создания срочности)
     def countdown():
-    for i in range(TIMEOUT_SECONDS, 0, -1):
-        if i == 5:  # За 5 сек. до конца
-            time_label.config(text=f"⏱️ Осталось времени: {i} сек.", fg='#ff0000')
-        
-        time_label.config(text=f"⏱️ Осталось времени: {i} сек.")
-        
-        if i == 1:  # В последнюю секунду
-            messagebox.showwarning(
-                "Последний шанс!", 
-                f"Осталась последняя секунда!\nКод разблокировки: {UNLOCK_CODE}"
-            )
-        
-        root.after(1000, countdown)
+        for i in range(TIMEOUT_SECONDS, 0, -1):
+            time_label.config(text=f"⏱️ Осталось времени: {i} сек.")
+            root.after(1000, countdown)
+    
+    time_label = Label(
+        main_frame,
+        text=f"⏱️ Осталось времени: {TIMEOUT_SECONDS} сек.",
+        font=('Arial', 20),
+        fg='#fcd34d'
+    )
+    time_label.pack(pady=15)
+    
+    root.after(1000, countdown)
 
 # === ЗАПУСК ===
 def main():
